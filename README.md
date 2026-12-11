@@ -45,7 +45,7 @@ npm run dev
 
 ## 添加笔记
 
-在 `content/` 目录下新建 `.md` 文件，使用 frontmatter 定义元信息：
+学习笔记放在 `content/notes/`，思考文章放在 `content/thoughts/`。在对应目录新建 `.md` 文件，使用 frontmatter 定义元信息。
 
 ```markdown
 ---
@@ -57,7 +57,7 @@ description: 简短描述
 正文内容...
 ```
 
-文件名即 URL 路径，例如 `content/my-note.md` 对应 `/notes/my-note`。
+`content/notes/my-note.md` 对应 `/notes/my-note`，`content/thoughts/my-thought.md` 对应 `/thoughts/my-thought`。
 
 ## 公司经历
 
@@ -87,7 +87,8 @@ title: 北京藤蔓微谷科技有限公司
 ```
 content/
   companies/      # 公司经历 Markdown
-  *.md            # 其他笔记
+  notes/          # 学习笔记 Markdown
+  thoughts/       # 思考文章 Markdown
 src/
   app/            # Next.js 页面
   lib/markdown.ts # Markdown 读取与解析

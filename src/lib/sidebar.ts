@@ -1,9 +1,22 @@
 import fs from "fs";
 import path from "path";
-import { formatTenureRange, tenureSortKey } from "@/lib/dates";
-import { getAllCompanies, getAllNotes, type NoteMeta } from "@/lib/markdown";
+import { tenureSortKey } from "@/lib/dates";
+import {
+  CATEGORY_LABELS,
+  getAllCompanies,
+  getAllNotes,
+  getAllProjectItems,
+  getAllProjects,
+  NOTE_COLLECTIONS,
+  type NoteCollection,
+} from "@/lib/markdown";
 
-const SIDEBAR_LIMIT = 5;
+export interface NavNode {
+  title: string;
+  path: string;
+  group?: boolean;
+  children?: NavNode[];
+}
 
 function getFileCreatedDate(fullPath: string): string | undefined {
   try {
@@ -15,23 +28,14 @@ function getFileCreatedDate(fullPath: string): string | undefined {
   }
 }
 
-function withCreatedDate(
-  item: NoteMeta,
-  fullPath: string,
-): NoteMeta & { date?: string } {
-  return {
-    ...item,
-    date: item.date || getFileCreatedDate(fullPath),
-  };
-}
+export function getSidebarNotes(collection: NoteCollection) {
+  const directory = path.join(process.cwd(), "content", collection);
 
-export function getSidebarNotes() {
-  const contentRoot = path.join(process.cwd(), "content");
-
-  return getAllNotes()
-    .map((note) =>
-      withCreatedDate(note, path.join(contentRoot, `${note.slug}.md`)),
-    )
+  return getAllNotes(collection)
+    .map((note) => ({
+      ...note,
+      date: note.date || getFileCreatedDate(path.join(directory, `${note.slug}.md`)),
+    }))
     .sort((a, b) => (b.date || "").localeCompare(a.date || ""));
 }
 
@@ -41,48 +45,54 @@ export function getSidebarCompanies() {
   );
 }
 
-export function toSidebarItems(
-  items: NoteMeta[],
-  hrefFor: (slug: string) => string,
-  options?: { useTenure?: boolean },
-) {
-  return items.map((item) => {
-    const tenure = options?.useTenure
-      ? formatTenureRange(item.start, item.end)
-      : undefined;
-
-    return {
-      href: hrefFor(item.slug),
-      title: item.title,
-      date: options?.useTenure ? undefined : item.date,
-      dateLabel: tenure || undefined,
-      description: item.description,
-    };
-  });
+function noteCollectionNode(collection: NoteCollection): NavNode {
+  const path = `/${collection}`;
+  return {
+    title: NOTE_COLLECTIONS[collection],
+    path,
+    children: getSidebarNotes(collection).map(({ slug, title }) => ({
+      title,
+      path: `${path}/${slug}`,
+    })),
+  };
 }
 
-export function getSidebarSections() {
-  const notes = getSidebarNotes();
-  const companies = getSidebarCompanies();
+function companyNode({ slug, title }: { slug: string; title: string }): NavNode {
+  const path = `/companies/${slug}`;
+  const children = getAllProjects(slug).map((project) => {
+    const projectPath = `${path}/projects/${project.slug}`;
+    const groups: NavNode[] = [];
 
-  return {
-    notes: {
-      title: "学习笔记",
-      items: toSidebarItems(notes, (slug) => `/notes/${slug}`),
-      total: notes.length,
-      moreHref: "/notes",
-      limit: SIDEBAR_LIMIT,
-    },
-    companies: {
+    for (const category of ["problems", "features"] as const) {
+      const items = getAllProjectItems(slug, project.slug, category);
+      if (items.length === 0) continue;
+
+      const categoryPath = `${projectPath}/${category}`;
+      groups.push({
+        title: CATEGORY_LABELS[category],
+        path: categoryPath,
+        group: true,
+        children: items.map(({ slug, title }) => ({
+          title,
+          path: `${categoryPath}/${slug}`,
+        })),
+      });
+    }
+
+    return { title: project.title, path: projectPath, children: groups };
+  });
+
+  return { title, path, children };
+}
+
+export function getSidebarTree(): NavNode[] {
+  return [
+    noteCollectionNode("notes"),
+    {
       title: "工作经历",
-      items: toSidebarItems(
-        companies,
-        (slug) => `/companies/${slug}`,
-        { useTenure: true },
-      ),
-      total: companies.length,
-      moreHref: "/companies",
-      limit: SIDEBAR_LIMIT,
+      path: "/companies",
+      children: getSidebarCompanies().map(companyNode),
     },
-  };
+    noteCollectionNode("thoughts"),
+  ];
 }

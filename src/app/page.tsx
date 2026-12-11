@@ -23,11 +23,11 @@ export default function Home() {
         <ul>
           <li>
             <Link href="/notes">学习笔记</Link>
-            ：日常学习与思考的落点；
+            ，记录日常学习中的收获。
           </li>
           <li>
             <Link href="/companies">工作经历</Link>
-            ：走过的公司与项目现场
+            ，记录走过的公司与参与的项目
             {companies[0] ? (
               <>
                 （例如{" "}
@@ -38,6 +38,10 @@ export default function Home() {
               </>
             ) : null}
             。
+          </li>
+          <li>
+            <Link href="/thoughts">思考</Link>
+            ，记录对自己与日常的反思。
           </li>
         </ul>
       </article>

@@ -1,6 +1,7 @@
 import { LeftNav } from "@/components/LeftNav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { getSidebarTree } from "@/lib/sidebar";
 
 export function SiteShell({
   children,
@@ -11,21 +12,24 @@ export function SiteShell({
   right?: React.ReactNode;
   home?: boolean;
 }) {
+  const navigation = getSidebarTree();
+
   return (
     <div className={`site-root${home ? " is-home" : ""}`}>
       <div className="site-body">
         <aside className="sidebar sidebar-left">
           <SiteHeader />
           <div className="scroll-pane scroll-pane--nav desktop-only-nav">
-            <LeftNav />
+            <LeftNav nodes={navigation} />
           </div>
+          <details className="mobile-nav">
+            <summary>目录</summary>
+            <LeftNav nodes={navigation} />
+          </details>
         </aside>
 
         <div className="scroll-pane scroll-pane--content site-center">
           {children}
-          <div className="mobile-side-stacks">
-            <LeftNav />
-          </div>
           <SiteFooter />
         </div>
 

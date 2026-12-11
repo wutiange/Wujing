@@ -166,6 +166,13 @@ export const CATEGORY_LABELS: Record<ProjectCategory, string> = {
   features: "功能实现",
 };
 
+export const NOTE_COLLECTIONS = {
+  notes: "学习笔记",
+  thoughts: "思考",
+} as const;
+
+export type NoteCollection = keyof typeof NOTE_COLLECTIONS;
+
 function formatDate(value: unknown): string | undefined {
   if (!value) {
     return undefined;
@@ -277,19 +284,19 @@ export interface ProjectItem extends ProjectItemMeta {
   toc: TocItem[];
 }
 
-export function getNoteSlugs(): string[] {
-  return getMarkdownSlugs();
+export function getNoteSlugs(collection: NoteCollection): string[] {
+  return getMarkdownSlugs(collection);
 }
 
-export async function getNoteBySlug(slug: string) {
-  const fullPath = path.join(getContentDirectory(), `${slug}.md`);
+export async function getNoteBySlug(collection: NoteCollection, slug: string) {
+  const fullPath = path.join(getContentDirectory(collection), `${slug}.md`);
   return parseMarkdownFile(fullPath, slug);
 }
 
-export function getAllNotes(): NoteMeta[] {
-  return getMarkdownSlugs()
+export function getAllNotes(collection: NoteCollection): NoteMeta[] {
+  return getNoteSlugs(collection)
     .map((slug) => {
-      const fullPath = path.join(getContentDirectory(), `${slug}.md`);
+      const fullPath = path.join(getContentDirectory(collection), `${slug}.md`);
       return parseMarkdownMeta(fullPath, slug);
     })
     .sort((a, b) => (b.date || "").localeCompare(a.date || ""));
