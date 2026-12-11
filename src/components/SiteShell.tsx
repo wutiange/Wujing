@@ -10,7 +10,7 @@ export function SiteShell({
   return (
     <>
       <div className="scroll-pane scroll-pane--content site-center">
-        {children}
+        <div className="site-content">{children}</div>
         <SiteFooter />
       </div>
       <aside
