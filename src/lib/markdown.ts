@@ -8,6 +8,7 @@ import rehypePrettyCode from "rehype-pretty-code";
 import rehypeStringify from "rehype-stringify";
 import { visit } from "unist-util-visit";
 import type { Root } from "mdast";
+import { siteBasePath } from "@/lib/site";
 
 const contentRoot = path.join(process.cwd(), "content");
 
@@ -106,6 +107,35 @@ function rehypeHeadingAnchors(toc: TocItem[]) {
   };
 }
 
+function rehypeSiteBasePath() {
+  return (tree: unknown) => {
+    if (!siteBasePath) {
+      return;
+    }
+
+    visit(tree as Root, "element", (node) => {
+      const element = node as {
+        tagName?: string;
+        properties?: Record<string, unknown>;
+      };
+      const href = element.properties?.href;
+      if (
+        element.tagName !== "a" ||
+        typeof href !== "string" ||
+        !href.startsWith("/") ||
+        href.startsWith("//") ||
+        href === siteBasePath ||
+        href.startsWith(`${siteBasePath}/`)
+      ) {
+        return;
+      }
+
+      element.properties = element.properties ?? {};
+      element.properties.href = `${siteBasePath}${href}`;
+    });
+  };
+}
+
 async function renderMarkdown(
   content: string,
 ): Promise<{ contentHtml: string; toc: TocItem[] }> {
@@ -119,6 +149,7 @@ async function renderMarkdown(
       keepBackground: false,
     })
     .use(rehypeHeadingAnchors(toc))
+    .use(rehypeSiteBasePath)
     .use(rehypeStringify, { allowDangerousHtml: true })
     .process(content);
 

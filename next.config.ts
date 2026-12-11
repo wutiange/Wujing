@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
+import { siteBasePath } from "./src/lib/site";
 
-const isGithubPages = process.env.GITHUB_PAGES === "true";
-const basePath = isGithubPages ? "/Wujing" : "";
+const basePath = siteBasePath;
 
 const nextConfig: NextConfig = {
   // 静态导出仅用于生产构建；开发模式关闭以避免新增 Markdown 后需重启 dev

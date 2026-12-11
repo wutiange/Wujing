@@ -1,3 +1,5 @@
+export const siteBasePath = process.env.GITHUB_PAGES === "true" ? "/Wujing" : "";
+
 export const siteConfig = {
   name: "吴敬悦",
   title: "吴敬悦",
