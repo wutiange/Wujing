@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { LeftNav } from "@/components/LeftNav";
+import { SiteHeader } from "@/components/SiteHeader";
+import { getSidebarTree } from "@/lib/sidebar";
 import { siteConfig } from "@/lib/site";
 import "./globals.css";
 
@@ -44,7 +47,17 @@ export default function RootLayout({
         />
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className="h-full flex flex-col">{children}</body>
+      <body className="h-full flex flex-col">
+        <div className="site-root">
+          <div className="site-body">
+            <aside className="sidebar sidebar-left">
+              <SiteHeader />
+              <LeftNav nodes={getSidebarTree()} />
+            </aside>
+            {children}
+          </div>
+        </div>
+      </body>
     </html>
   );
 }

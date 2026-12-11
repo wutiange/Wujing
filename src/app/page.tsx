@@ -8,7 +8,7 @@ export default function Home() {
   const companies = getSidebarCompanies();
 
   return (
-    <SiteShell home>
+    <SiteShell>
       <article className="home-article">
         <DappledScene />
         <pre className="poetry">欢迎！</pre>
