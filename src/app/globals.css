@@ -363,6 +363,267 @@ a:hover {
   text-decoration-thickness: 1.5px;
 }
 
+.not-found-page {
+  position: relative;
+  min-height: calc(100vh - 4rem);
+  padding: clamp(1.5rem, 5vh, 3.75rem) 0 1rem;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.not-found-page::before {
+  content: "404";
+  position: absolute;
+  top: clamp(3.75rem, 10vh, 7rem);
+  left: 50%;
+  z-index: -1;
+  transform: translateX(-50%);
+  color: transparent;
+  font-family: var(--font-display), "Noto Serif SC", "Songti SC", serif;
+  font-size: clamp(9rem, 18vw, 15rem);
+  font-weight: 700;
+  line-height: 0.8;
+  letter-spacing: -0.08em;
+  opacity: 0.18;
+  -webkit-text-stroke: 1px var(--gray);
+  pointer-events: none;
+  user-select: none;
+}
+
+.not-found-page > .dappled-scene {
+  inset: -8% -4% auto;
+  height: 17rem;
+  opacity: 0.72;
+}
+
+.not-found-hero {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(280px, 0.92fr);
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 4.5rem);
+  min-height: clamp(22rem, 50vh, 31rem);
+}
+
+.not-found-copy {
+  position: relative;
+  padding-left: clamp(0rem, 2vw, 1.25rem);
+}
+
+.not-found-index {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 0 1.15rem;
+  color: var(--tertiary);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+}
+
+.not-found-index span:first-child {
+  display: inline-grid;
+  min-width: 2.8rem;
+  min-height: 1.75rem;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--tertiary) 45%, transparent);
+  background: var(--highlight);
+  letter-spacing: 0.08em;
+}
+
+.not-found-index span:last-child::before {
+  content: "";
+  display: inline-block;
+  width: 2rem;
+  height: 1px;
+  margin-right: 0.75rem;
+  vertical-align: middle;
+  background: color-mix(in srgb, var(--tertiary) 55%, transparent);
+}
+
+.not-found-copy h1 {
+  max-width: 9em;
+  margin: 0;
+  color: var(--dark);
+  font-family: var(--font-display), "Noto Serif SC", "Songti SC", serif;
+  font-size: clamp(3rem, 6vw, 5.4rem);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.045em;
+}
+
+.not-found-copy h1 span {
+  display: block;
+  color: var(--tertiary);
+}
+
+.not-found-lead {
+  max-width: 34rem;
+  margin: 1.6rem 0 0;
+  color: color-mix(in srgb, var(--darkgray) 88%, var(--gray));
+  font-size: clamp(1rem, 1.6vw, 1.08rem);
+  line-height: 1.9;
+}
+
+.not-found-scene {
+  width: min(100%, 33rem);
+  justify-self: center;
+  overflow: visible;
+  animation: not-found-float 5.5s ease-in-out infinite;
+}
+
+.not-found-orbit {
+  fill: none;
+  stroke: color-mix(in srgb, var(--secondary) 35%, transparent);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 8;
+  transform-origin: 327px 177px;
+  animation: not-found-orbit 26s linear infinite;
+}
+
+.not-found-orbit circle {
+  fill: var(--komorebi-mid);
+  stroke: none;
+  opacity: 0.7;
+}
+
+.not-found-trail {
+  fill: none;
+  stroke: color-mix(in srgb, var(--tertiary) 72%, transparent);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-dasharray: 3 10;
+}
+
+.not-found-trail circle {
+  fill: var(--tertiary);
+  stroke: none;
+}
+
+.not-found-sheet-shadow {
+  fill: color-mix(in srgb, var(--dark) 16%, transparent);
+  transform: translate(10px, 12px);
+}
+
+.not-found-sheet-paper {
+  fill: color-mix(in srgb, var(--light) 88%, white);
+  stroke: color-mix(in srgb, var(--dark) 28%, transparent);
+  stroke-width: 2;
+}
+
+.not-found-sheet-fold {
+  fill: color-mix(in srgb, var(--lightgray) 75%, var(--komorebi-mid));
+  stroke: color-mix(in srgb, var(--dark) 22%, transparent);
+  stroke-width: 1.4;
+}
+
+.not-found-sheet-line {
+  fill: none;
+  stroke: color-mix(in srgb, var(--secondary) 33%, transparent);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.not-found-sheet-dot {
+  fill: var(--tertiary);
+  opacity: 0.75;
+}
+
+.not-found-bookmark {
+  fill: var(--tertiary);
+  stroke: color-mix(in srgb, var(--light) 30%, transparent);
+  stroke-width: 1.2;
+}
+
+.not-found-pin path {
+  fill: var(--secondary);
+}
+
+.not-found-pin circle {
+  fill: var(--light);
+}
+
+.not-found-stars {
+  fill: var(--komorebi-mid);
+  opacity: 0.78;
+}
+
+.not-found-actions {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: clamp(0.5rem, 2vh, 1.25rem);
+}
+
+.not-found-action {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 0.55rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--secondary) 28%, var(--lightgray));
+  background: color-mix(in srgb, var(--light) 88%, transparent);
+  color: var(--secondary);
+  font-size: 0.92rem;
+  font-weight: 600;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.not-found-action:hover {
+  transform: translateY(-2px);
+  border-color: var(--tertiary);
+  background: var(--light);
+  color: var(--tertiary);
+}
+
+.not-found-action-primary {
+  border-color: var(--dark);
+  background: var(--dark);
+  color: var(--light);
+}
+
+.not-found-action-primary:hover {
+  border-color: var(--tertiary);
+  background: var(--tertiary);
+  color: var(--light);
+}
+
+.not-found-action-primary span {
+  font-family: var(--font-mono), monospace;
+  font-weight: 400;
+  transition: transform 0.2s ease;
+}
+
+.not-found-action-primary:hover span {
+  transform: translateX(3px);
+}
+
+.not-found-help {
+  position: relative;
+  z-index: 1;
+  margin: clamp(2rem, 5vh, 3.5rem) 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid color-mix(in srgb, var(--lightgray) 86%, transparent);
+  color: var(--gray);
+  font-size: 0.88rem;
+}
+
+.not-found-help a {
+  color: var(--secondary);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--tertiary) 65%, transparent);
+  text-underline-offset: 3px;
+}
+
 .signature {
   margin-top: 1.5rem;
   font-family: var(--font-display), "Noto Serif SC", serif;
@@ -745,6 +1006,22 @@ a:hover {
   }
 }
 
+@keyframes not-found-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-0.6deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(0.8deg);
+  }
+}
+
+@keyframes not-found-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 @media (max-width: 980px) {
   html,
   body {
@@ -791,6 +1068,49 @@ a:hover {
   }
 }
 
+@media (max-width: 720px) {
+  .not-found-page {
+    min-height: auto;
+    padding-top: 1rem;
+  }
+
+  .not-found-page::before {
+    top: 5rem;
+    font-size: clamp(8rem, 34vw, 11rem);
+  }
+
+  .not-found-hero {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .not-found-copy {
+    padding-left: 0;
+  }
+
+  .not-found-copy h1 {
+    font-size: clamp(2.8rem, 13vw, 4.2rem);
+  }
+
+  .not-found-lead {
+    margin-top: 1.15rem;
+  }
+
+  .not-found-scene {
+    width: min(88vw, 24rem);
+    margin-top: -1.25rem;
+  }
+
+  .not-found-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .not-found-action {
+    justify-content: space-between;
+  }
+}
+
 @media (min-width: 981px) {
   .mobile-side-stacks {
     display: none;
@@ -800,7 +1120,9 @@ a:hover {
 @media (prefers-reduced-motion: reduce) {
   .site-center,
   .page-panel,
-  .dappled-blob {
+  .dappled-blob,
+  .not-found-scene,
+  .not-found-orbit {
     animation: none;
   }
 }
