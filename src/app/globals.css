@@ -229,33 +229,12 @@ a:hover {
 }
 
 .site-wordmark {
-  display: inline-flex;
-  align-items: flex-start;
+  display: block;
+  width: auto;
+  height: 2.2rem;
+  overflow: visible;
   color: #8c3024;
-  font-family: "Ma Shan Zheng", "STXingkai", "Xingkai SC", "Kaiti SC", "KaiTi",
-    "Noto Serif SC", serif;
-  font-size: 2rem;
-  font-weight: 400;
-  line-height: 1;
-  letter-spacing: -0.08em;
-  text-shadow: 0.015em 0 0 color-mix(in srgb, currentColor 72%, transparent);
-}
-
-.site-wordmark > span {
-  display: inline-block;
-  transform-origin: 50% 80%;
-}
-
-.site-wordmark > span:nth-child(1) {
-  transform: rotate(-3deg) translateY(0.035em);
-}
-
-.site-wordmark > span:nth-child(2) {
-  transform: rotate(2deg) translateY(-0.045em);
-}
-
-.site-wordmark > span:nth-child(3) {
-  transform: rotate(-1.5deg) translateY(0.02em);
+  fill: currentColor;
 }
 
 .page-title a:hover .site-wordmark {
