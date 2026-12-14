@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { DifficultyBadge } from "@/components/DifficultyBadge";
 import {
   CATEGORY_LABELS,
   type ProjectCategory,
@@ -33,16 +32,13 @@ export function ProjectItemSection({
                 href={`/companies/${companySlug}/projects/${projectSlug}/${category}/${item.slug}`}
                 className="item-row"
               >
-                <div className="min-w-0">
-                  <h3>{item.title}</h3>
-                  {item.description ? <p className="recent-desc">{item.description}</p> : null}
-                  {item.date ? (
-                    <time className="article-meta" dateTime={item.date}>
-                      {item.date}
-                    </time>
-                  ) : null}
-                </div>
-                <DifficultyBadge level={item.difficulty} />
+                <h3>{item.title}</h3>
+                {item.description ? <p className="recent-desc">{item.description}</p> : null}
+                {item.date ? (
+                  <time className="article-meta" dateTime={item.date}>
+                    {item.date}
+                  </time>
+                ) : null}
               </Link>
             </li>
           ))}

@@ -1019,10 +1019,7 @@ html[data-theme="dark"] .site-wordmark {
 }
 
 .item-row {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1rem;
+  display: block;
   padding: 0.85rem 0;
   border-bottom: 1px solid var(--lightgray);
   transition: transform 0.2s ease;
@@ -1041,19 +1038,6 @@ html[data-theme="dark"] .site-wordmark {
 
 .item-row:hover h3 {
   color: var(--tertiary);
-}
-
-.difficulty-badge {
-  display: inline-flex;
-  shrink: 0;
-  align-items: center;
-  padding: 0.15rem 0.5rem;
-  border: 1px solid color-mix(in srgb, var(--tertiary) 35%, var(--lightgray));
-  background: var(--highlight);
-  color: var(--tertiary);
-  font-size: 0.75rem;
-  font-weight: 600;
-  white-space: nowrap;
 }
 
 .site-footer {

@@ -2,7 +2,6 @@ import { ArticleBreadcrumb } from "@/components/ArticleBreadcrumb";
 import { ArticleToc } from "@/components/ArticleToc";
 import { MarkdownContent } from "@/components/MarkdownContent";
 import { notFound } from "next/navigation";
-import { DifficultyBadge } from "@/components/DifficultyBadge";
 import { SiteShell } from "@/components/SiteShell";
 import {
   CATEGORY_LABELS,
@@ -103,9 +102,8 @@ export default async function FeaturePage({
                 },
               ]}
             />
-            <div className="mt-2 flex flex-wrap items-center gap-3">
+            <div className="mt-2">
               <h1>{item.title}</h1>
-              <DifficultyBadge level={item.difficulty} />
             </div>
             {item.date ? <time dateTime={item.date}>{item.date}</time> : null}
             {item.description ? (
